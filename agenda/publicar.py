@@ -83,6 +83,10 @@ def main():
     feitos = json.load(open(pub_path))
     agora = datetime.now(BRT)
     erro = False
+    pendentes = [p for p in fila if p["id"] not in feitos]
+    if any(agora >= datetime.fromisoformat(p["quando"]) - timedelta(minutes=30) for p in pendentes) \
+            or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        log("conta: @" + get(IG_USER, {"fields": "username"})["username"] + " (token ok)")
     for p in fila:
         if p["id"] in feitos:
             continue
