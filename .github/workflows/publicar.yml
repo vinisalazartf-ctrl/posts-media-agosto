@@ -1,0 +1,33 @@
+name: Publicar posts agendados
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-instagram
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: agenda
+      - name: Publicar o que chegou a hora
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 agenda/publicar.py
+      - name: Salvar o que foi publicado
+        if: always()
+        run: |
+          git config user.name "agenda-instagram"
+          git config user.email "agenda-instagram@users.noreply.github.com"
+          git add agenda/publicados.json
+          git diff --cached --quiet || (git commit -m "agenda: atualiza publicados" && git push)

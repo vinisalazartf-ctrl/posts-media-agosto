@@ -1,0 +1,57 @@
+[
+ {
+  "id": "dez-natalsemculpa",
+  "quando": "2026-12-22T19:00:00-03:00",
+  "config": "agenda/configs/dez-natalsemculpa.json"
+ },
+ {
+  "id": "dez-frase07",
+  "quando": "2026-12-23T12:12:00-03:00",
+  "config": "agenda/configs/dez-frase07.json"
+ },
+ {
+  "id": "dez-feliznatal",
+  "quando": "2026-12-25T12:45:00-03:00",
+  "config": "agenda/configs/dez-feliznatal.json"
+ },
+ {
+  "id": "dez-reel30mais",
+  "quando": "2026-12-26T10:00:00-03:00",
+  "config": "agenda/configs/dez-reel30mais.json"
+ },
+ {
+  "id": "dez-frase08",
+  "quando": "2026-12-27T20:00:00-03:00",
+  "config": "agenda/configs/dez-frase08.json"
+ },
+ {
+  "id": "dez-carrossel30mais",
+  "quando": "2026-12-28T19:45:00-03:00",
+  "config": "agenda/configs/dez-carrossel30mais.json"
+ },
+ {
+  "id": "dez-retrospectiva",
+  "quando": "2026-12-30T12:35:00-03:00",
+  "config": "agenda/configs/dez-retrospectiva.json"
+ },
+ {
+  "id": "dez-frase09",
+  "quando": "2026-12-31T17:00:00-03:00",
+  "config": "agenda/configs/dez-frase09.json"
+ },
+ {
+  "id": "jan-frase11",
+  "quando": "2027-01-01T20:00:00-03:00",
+  "config": "agenda/configs/jan-frase11.json"
+ },
+ {
+  "id": "jan-meta2027",
+  "quando": "2027-01-02T19:32:00-03:00",
+  "config": "agenda/configs/jan-meta2027.json"
+ },
+ {
+  "id": "jan-frase10",
+  "quando": "2027-01-03T20:10:00-03:00",
+  "config": "agenda/configs/jan-frase10.json"
+ }
+]
