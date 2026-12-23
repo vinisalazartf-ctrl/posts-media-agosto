@@ -50,6 +50,11 @@
   "config": "agenda/configs/dez-frase09.json"
  },
  {
+  "id": "jan-feliz-ano-novo",
+  "quando": "2027-01-01T13:00:00-03:00",
+  "config": "agenda/configs/jan-feliz-ano-novo.json"
+ },
+ {
   "id": "jan-frase11",
   "quando": "2027-01-01T20:00:00-03:00",
   "config": "agenda/configs/jan-frase11.json"
