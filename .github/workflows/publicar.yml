@@ -39,9 +39,10 @@ jobs:
             python3 -c "import json;f=json.load(open('agenda/fila.json'));p=json.load(open('agenda/publicados.json'));print(sum(1 for i in f if i['id'] not in p))"
           }
           while :; do
+            git pull -q --rebase || true
             python3 agenda/publicar.py || falhou=1
             git add agenda/publicados.json
-            git diff --cached --quiet || { git commit -q -m "agenda: atualiza publicados" && git push -q; }
+            git diff --cached --quiet || { git commit -q -m "agenda: atualiza publicados" && { git push -q || { git pull -q --rebase && git push -q; } || falhou=1; }; }
             [ "$(pendentes)" = "0" ] && { echo "fila concluida"; break; }
             [ $(date +%s) -ge $fim ] && break
             sleep 240
