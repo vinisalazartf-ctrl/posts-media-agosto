@@ -10,6 +10,11 @@
   "config": "agenda/configs/dez-frase07.json"
  },
  {
+  "id": "dez-tiozao-ceia",
+  "quando": "2026-12-24T17:00:00-03:00",
+  "config": "agenda/configs/dez-tiozao-ceia.json"
+ },
+ {
   "id": "dez-feliznatal",
   "quando": "2026-12-25T12:45:00-03:00",
   "config": "agenda/configs/dez-feliznatal.json"
@@ -28,6 +33,11 @@
   "id": "dez-carrossel30mais",
   "quando": "2026-12-28T19:45:00-03:00",
   "config": "agenda/configs/dez-carrossel30mais.json"
+ },
+ {
+  "id": "dez-tiozao-janeiro",
+  "quando": "2026-12-29T20:00:00-03:00",
+  "config": "agenda/configs/dez-tiozao-janeiro.json"
  },
  {
   "id": "dez-retrospectiva",
@@ -53,5 +63,10 @@
   "id": "jan-frase10",
   "quando": "2027-01-03T20:10:00-03:00",
   "config": "agenda/configs/jan-frase10.json"
+ },
+ {
+  "id": "jan-tiozao-segunda",
+  "quando": "2027-01-04T12:00:00-03:00",
+  "config": "agenda/configs/jan-tiozao-segunda.json"
  }
 ]
