@@ -1,5 +1,10 @@
 name: Publicar posts agendados
 
+# O agendamento automatico do GitHub (schedule) e irregular em repositorio novo:
+# pode passar horas sem rodar. Por isso cada execucao vira um "vigia":
+# confere a fila a cada 4 min por ~5h30 e, no fim, dispara a si mesma de novo.
+# Quando todos os posts da fila estiverem resolvidos, para de se redisparar.
+
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -11,23 +16,37 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: agenda
-      - name: Publicar o que chegou a hora
+      - name: Vigiar a fila e publicar na hora certa
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-        run: python3 agenda/publicar.py
-      - name: Salvar o que foi publicado
-        if: always()
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "agenda-instagram"
           git config user.email "agenda-instagram@users.noreply.github.com"
-          git add agenda/publicados.json
-          git diff --cached --quiet || (git commit -m "agenda: atualiza publicados" && git push)
+          falhou=0
+          fim=$(( $(date +%s) + 330*60 ))
+          pendentes() {
+            python3 -c "import json;f=json.load(open('agenda/fila.json'));p=json.load(open('agenda/publicados.json'));print(sum(1 for i in f if i['id'] not in p))"
+          }
+          while :; do
+            python3 agenda/publicar.py || falhou=1
+            git add agenda/publicados.json
+            git diff --cached --quiet || { git commit -q -m "agenda: atualiza publicados" && git push -q; }
+            [ "$(pendentes)" = "0" ] && { echo "fila concluida"; break; }
+            [ $(date +%s) -ge $fim ] && break
+            sleep 240
+          done
+          if [ "$(pendentes)" != "0" ]; then
+            gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" && echo "proximo vigia disparado"
+          fi
+          exit $falhou
