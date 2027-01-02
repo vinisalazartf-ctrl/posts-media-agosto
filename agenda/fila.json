@@ -73,5 +73,20 @@
   "id": "jan-tiozao-segunda",
   "quando": "2027-01-04T12:00:00-03:00",
   "config": "agenda/configs/jan-tiozao-segunda.json"
+ },
+ {
+  "id": "jan-cansou-academia",
+  "quando": "2027-01-04T19:30:00-03:00",
+  "config": "agenda/configs/jan-cansou-academia.json"
+ },
+ {
+  "id": "jan-barriga-30",
+  "quando": "2027-01-05T19:30:00-03:00",
+  "config": "agenda/configs/jan-barriga-30.json"
+ },
+ {
+  "id": "jan-academia-lugar",
+  "quando": "2027-01-06T19:30:00-03:00",
+  "config": "agenda/configs/jan-academia-lugar.json"
  }
 ]
