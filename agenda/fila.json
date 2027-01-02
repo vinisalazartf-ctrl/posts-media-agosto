@@ -80,13 +80,28 @@
   "config": "agenda/configs/jan-cansou-academia.json"
  },
  {
-  "id": "jan-barriga-30",
-  "quando": "2027-01-05T19:30:00-03:00",
-  "config": "agenda/configs/jan-barriga-30.json"
+  "id": "jan-reel-barriga",
+  "quando": "2027-01-05T12:00:00-03:00",
+  "config": "agenda/configs/jan-reel-barriga.json"
  },
  {
   "id": "jan-academia-lugar",
-  "quando": "2027-01-06T19:30:00-03:00",
+  "quando": "2027-01-05T19:00:00-03:00",
   "config": "agenda/configs/jan-academia-lugar.json"
+ },
+ {
+  "id": "jan-barriga-30",
+  "quando": "2027-01-06T12:15:00-03:00",
+  "config": "agenda/configs/jan-barriga-30.json"
+ },
+ {
+  "id": "jan-reel-cansou",
+  "quando": "2027-01-06T19:30:00-03:00",
+  "config": "agenda/configs/jan-reel-cansou.json"
+ },
+ {
+  "id": "jan-reel-lugar",
+  "quando": "2027-01-07T19:30:00-03:00",
+  "config": "agenda/configs/jan-reel-lugar.json"
  }
 ]
